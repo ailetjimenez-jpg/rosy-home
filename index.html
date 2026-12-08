@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosy Home</title>
+<style>
+:root{--ink:#492d36;--pink:#e9b6c4;--pale:#fff0f3;--glass:rgba(255,239,243,.91);--accent:#b95e7d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,'Trebuchet MS',sans-serif;background:linear-gradient(120deg,#9a5366,#e9a7b8 48%,#f5d5ce);height:100vh;overflow:hidden}
+.scene{height:100vh;width:100vw;position:relative;padding:2.1vh 2.4vw;background:radial-gradient(ellipse at 10% 15%,rgba(255,230,235,.65),transparent 30%),linear-gradient(90deg,rgba(61,31,38,.25),transparent 55%),linear-gradient(135deg,#754554,#d88d9f 52%,#f2c8c4)}
+.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 4.5vw,rgba(75,39,43,.12) 4.6vw 4.8vw);opacity:.35;pointer-events:none}
+.top{height:5vh;display:flex;justify-content:space-between;align-items:center;color:#fff8f3;font:600 1.15vw Arial;letter-spacing:.04em;position:relative}
+.main{height:77vh;display:grid;grid-template-columns:39% 1fr 22%;grid-template-rows:1fr 16vh;gap:1.2vw;position:relative;margin-top:1vh}
+.left{grid-row:1;display:flex;flex-direction:column;gap:1vh}
+.clock{height:42%;border-radius:2vw;background:linear-gradient(145deg,rgba(255,238,241,.94),rgba(206,126,149,.84));box-shadow:0 1vw 2vw #572d3c55;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid #fff9}
+.clock .time{font:300 5.4vw Arial;color:#fffaf7;text-shadow:0 2px 10px #8e5263}
+.clock .date{font:1.7vw Arial;color:#fffaf7;margin-top:1vh}
+.clock .tag{font:italic 1.25vw Georgia;color:#fff8f5;margin-top:2vh}
+.todo{flex:1;background:var(--glass);border-radius:1.3vw;padding:1.2vw 1.4vw;box-shadow:0 .5vw 1.2vw #572d3c33;overflow:hidden}
+.todo h2{font:italic 2vw Georgia;color:var(--accent);margin:0 0 1vh}
+.task{font:1.15vw Arial;padding:.65vh 0;border-bottom:1px solid #d9a6b4;display:flex;gap:.6vw;align-items:center}
+.task input{width:1.2vw;height:1.2vw;accent-color:#bd6d88}
+.center{grid-column:2;grid-row:1;background:var(--glass);border-radius:1.5vw;padding:1.2vw 1.4vw;box-shadow:0 .5vw 1.2vw #572d3c33;position:relative}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1vh}
+.calhead strong{font:italic 2.5vw Georgia;color:#7b3e54}
+button{border:0;background:#d98ca4;color:white;border-radius:50%;width:2.8vw;height:2.8vw;font-size:1.8vw;cursor:pointer}
+.week,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.week div{font:1vw Arial;color:#a85c76;padding:1vh 0}
+.days{row-gap:.7vh}
+.day{font:1.35vw Arial;min-height:5vh;display:flex;justify-content:center;align-items:center}
+.day.today span{background:#bf6481;color:white;border-radius:50%;padding:.55vw .75vw;box-shadow:0 2px 7px #9c4c66}
+.day.muted{opacity:.28}
+.right{grid-column:3;grid-row:1 / span 2;background:var(--glass);border-radius:1.5vw;padding:1.2vw 1.3vw;box-shadow:0 .5vw 1.2vw #572d3c33}
+.right h2{font:italic 2vw Georgia;color:var(--accent);text-align:center;margin:.2vh 0 2vh}
+.right .task{font-size:1.05vw;padding:1.3vh 0}
+.quick{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(5,1fr);gap:.7vw}
+.quick div{background:#d58aa1e8;color:white;border-radius:1vw;display:flex;flex-direction:column;justify-content:center;align-items:center;font:1vw Arial;box-shadow:0 .4vw .9vw #572d3c33}
+.quick b{font-size:2vw;margin-bottom:.5vh}
+.apps{height:14vh;position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:.8vw;margin-top:1vh}
+.app{border-radius:1vw;background:#fff9f7;display:flex;align-items:center;justify-content:center;font:bold 1.55vw Arial;box-shadow:0 .5vw 1vw #48232c55;border:2px solid #ffffff99}
+.app:nth-child(2){background:#111b46;color:white}.app:nth-child(3){background:#1688d2;color:white}.app:nth-child(4){background:#fff;color:#222}.app:nth-child(5){background:#17215d;color:white}.app:nth-child(6){background:#101010;color:#4bdc9a}.app:last-child{background:#d58aa1;color:white}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff9 1px,transparent 1.7px),radial-gradient(#fff8 1px,transparent 1.7px);background-size:55px 55px,83px 83px;background-position:0 0,24px 33px;opacity:.32}
+@media(max-aspect-ratio:4/3){.top{font-size:2vw}.main{grid-template-columns:38% 1fr 22%}.clock .time{font-size:7vw}.clock .date{font-size:2.5vw}.todo h2,.right h2{font-size:2.7vw}.task,.right .task{font-size:1.5vw}.calhead strong{font-size:3vw}.day{font-size:1.8vw}.week div{font-size:1.4vw}.quick div{font-size:1.4vw}.app{font-size:1.8vw}}
+</style>
+</head>
+<body><div class="scene"><div class="snow"></div>
+<div class="top"><span>⌂ &nbsp; MY HOME</span><span id="weather">✧ &nbsp; A COZY DAY</span></div>
+<div class="main">
+ <section class="left">
+  <div class="clock"><div class="time" id="time">7:24</div><div class="date" id="date">Monday, December 7</div><div class="tag">A little holiday magic at home ♡</div></div>
+  <div class="todo"><h2>To Do ♡</h2>
+   <label class="task"><input type="checkbox"> Plan Christmas gifts</label>
+   <label class="task"><input type="checkbox"> Decorate the house</label>
+   <label class="task"><input type="checkbox"> Grocery shopping</label>
+   <label class="task"><input type="checkbox"> Prep holiday meals</label>
+   <label class="task"><input type="checkbox"> Relax & movie night ♡</label>
+  </div>
+ </section>
+ <section class="center"><div class="calhead"><button id="prev">‹</button><strong id="month">December 2026</strong><button id="next">›</button></div>
+  <div class="week"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div><div class="days" id="days"></div>
+ </section>
+ <section class="right"><h2>Little plans ♡</h2>
+  <label class="task"><input type="checkbox"> Cozy movie night</label>
+  <label class="task"><input type="checkbox"> Wrap presents</label>
+  <label class="task"><input type="checkbox"> Call family</label>
+  <label class="task"><input type="checkbox"> Bake something sweet</label>
+  <label class="task"><input type="checkbox"> Enjoy the lights</label>
+ </section>
+ <section class="quick"><div><b>⌂</b>Smart Home</div><div><b>♧</b>Lights</div><div><b>▣</b>TV & Sound</div><div><b>♫</b>Music</div><div><b>☼</b>Weather</div></section>
+</div>
+<div class="apps"><div class="app">NETFLIX</div><div class="app">Disney+</div><div class="app">prime video</div><div class="app">▶ YouTube</div><div class="app">max</div><div class="app">hulu</div><div class="app">▦ APPS</div></div>
+</div>
+<script>
+const now=new Date();let shown=new Date(now.getFullYear(),now.getMonth(),1);
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function draw(){document.getElementById('month').textContent=monthNames[shown.getMonth()]+' '+shown.getFullYear();const el=document.getElementById('days');el.innerHTML='';const first=new Date(shown.getFullYear(),shown.getMonth(),1).getDay();const count=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();const prevCount=new Date(shown.getFullYear(),shown.getMonth(),0).getDate();for(let i=0;i<42;i++){let n=i-first+1, d,muted=false;if(n<1){d=prevCount+n;muted=true}else if(n>count){d=n-count;muted=true}else d=n;let cell=document.createElement('div');cell.className='day'+(muted?' muted':'');if(!muted&&shown.getFullYear()===now.getFullYear()&&shown.getMonth()===now.getMonth()&&d===now.getDate())cell.classList.add('today');let span=document.createElement('span');span.textContent=d;cell.appendChild(span);el.appendChild(cell)}}
+document.getElementById('prev').onclick=()=>{shown.setMonth(shown.getMonth()-1);draw()};document.getElementById('next').onclick=()=>{shown.setMonth(shown.getMonth()+1);draw()};
+function tick(){const d=new Date();document.getElementById('time').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}tick();setInterval(tick,1000);draw();
+</script></body></html>
